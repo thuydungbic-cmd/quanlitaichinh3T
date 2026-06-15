@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0E0D0C" />
+<meta name="apple-mobile-web-app-title" content="Thịnh Vượng" />
+<title>Thiết kế thịnh vượng</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E0D0C'/%3E%3Ctext x='50' y='66' font-size='46' font-family='Georgia' fill='%23C49A5C' text-anchor='middle'%3E3T%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E0D0C'/%3E%3Ctext x='50' y='66' font-size='46' font-family='Georgia' fill='%23C49A5C' text-anchor='middle'%3E3T%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#0E0D0C;--panel:#17150F;--panel2:#1F1C15;--line:#3A342A;
+    --cream:#F1E9D8;--body:#C6BFB1;--faint:#8C8475;
+    --gold:#C49A5C;--goldDeep:#8C6A3A;--danger:#C5563B;--safe:#7FA06B;
+    --water:#5B91B5;--stone:#B5734E;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--body);
+    font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  body{padding-bottom:74px;max-width:600px;margin:0 auto}
+  .serif{font-family:Georgia,'Times New Roman',serif}
+  .wrap{padding:16px 15px 30px}
+  .eyebrow{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-size:23px;color:var(--cream);font-weight:600;line-height:1.2}
+  h2{font-size:16px;color:var(--cream);font-weight:600}
+  .muted{color:var(--faint);font-size:12.5px;line-height:1.5}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  label{display:block;font-size:11px;color:var(--faint);margin:10px 0 4px;letter-spacing:.02em;text-transform:uppercase}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--cream);
+    border-radius:10px;padding:11px;font-size:15px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C8475' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    background:var(--gold);color:#221a0c;border:none;border-radius:11px;padding:13px;
+    font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:transparent;color:var(--body);border:1px solid var(--line);font-weight:600}
+  .btn.sm{width:auto;padding:8px 14px;font-size:13px;border-radius:9px}
+  .btn.danger{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+  .addbtn{position:fixed;right:calc(50% - 300px + 16px);bottom:88px;width:54px;height:54px;border-radius:50%;
+    background:var(--gold);color:#221a0c;font-size:30px;border:none;box-shadow:0 6px 20px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:30;line-height:1}
+  @media(max-width:631px){.addbtn{right:16px}}
+  .tabbar{position:fixed;bottom:0;left:0;right:0;max-width:600px;margin:0 auto;display:flex;
+    background:#131210;border-top:1px solid var(--line);z-index:40}
+  .tab{flex:1;padding:9px 2px 8px;text-align:center;cursor:pointer;color:var(--faint)}
+  .tab .ic{font-size:18px;line-height:1.1}
+  .tab .lb{font-size:9.5px;margin-top:2px;letter-spacing:.01em}
+  .tab.on{color:var(--gold)}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+  .item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .chip{display:inline-block;font-size:10px;letter-spacing:.04em;padding:2px 8px;border-radius:20px;
+    border:1px solid var(--line);color:var(--body)}
+  .chip.water{color:#9FC3DF;border-color:#3C5468}
+  .chip.stone{color:#E0A07F;border-color:#6A4636}
+  .del{background:none;border:none;color:var(--faint);font-size:18px;cursor:pointer;padding:0 2px}
+  .amt{font-size:16px;color:var(--cream);font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+  .stat .k{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:16px;color:var(--cream);font-weight:600;margin-top:3px}
+  .stat .s{font-size:10.5px;margin-top:3px}
+  .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}
+  .bf{height:100%;border-radius:99px}
+  .score{font-size:52px;line-height:1;font-weight:700}
+  .seg{display:flex;gap:5px;margin:14px 0 6px}
+  .seg .s{flex:1;height:4px;border-radius:99px;background:var(--line)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:#15130E;border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:600px;
+    max-height:88vh;overflow-y:auto;padding:18px 16px 26px}
+  .sheet h2{margin-bottom:4px}
+  .slider{display:flex;gap:6px}
+  .sb{flex:1;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:9px;background:var(--panel2);
+    color:var(--faint);font-weight:700;cursor:pointer}
+  .sb.on{background:var(--gold);color:#221a0c;border-color:var(--gold)}
+  .toggle{display:inline-flex;gap:6px}
+  .tg{padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--faint);cursor:pointer;font-size:13px}
+  .tg.on{background:var(--panel2);border-color:var(--gold);color:var(--gold)}
+  .empty{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px;line-height:1.6}
+  .cbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;color:#fff;
+    border-radius:11px;padding:13px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:9px}
+  .hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+  hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+  .verdict{font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<button class="addbtn" id="addbtn" style="display:none">+</button>
+<div class="tabbar" id="tabbar"></div>
+<div id="modal"></div>
+
+<script>
+/* ============ CONSTANTS ============ */
+var FLOW=["NƯỚC VÀO","NƯỚC VẬN HÀNH","NƯỚC Ở LẠI","ĐÁ CẦN GIẢM","ĐÁ NGUY HIỂM","CHƯA PHÂN LOẠI"];
+var L3T=["Tài chính","Tài nguyên","Tài sản"];
+var KTD=["Làm công (E)","Tự doanh (S)","Chủ doanh nghiệp (B)","Nhà đầu tư (I)","Chung/Gia đình","Khác"];
+var PLAN=["Thực tế","Kế hoạch"];
+var A_NHOM_TS=["Tiền mặt/Quỹ an toàn","Tài sản tài chính","Bất động sản","Kinh doanh/Hệ thống","Tài sản vô hình"];
+var A_NHOM_NO=["Nợ vay ngân hàng","Nợ cá nhân","Nghĩa vụ cố định","Dòng tiền âm"];
+var THANHKHOAN=["Cao","Trung bình","Thấp"];
+var PRIO=["Cao","Trung bình","Thấp"];
+var STATUS=["Chưa làm","Đang làm","Hoàn thành","Tạm dừng"];
+var RES_NAMES=["Thời gian","Sức khỏe","Năng lượng","Kỹ năng","Quan hệ","Uy tín","Dữ liệu/Khách hàng","Đội nhóm","Sự tập trung"];
+var TABS=[
+ {id:"dash",ic:"◆",lb:"Tổng quan"},
+ {id:"flow",ic:"≋",lb:"Dòng tiền"},
+ {id:"asset",ic:"▣",lb:"Tài sản"},
+ {id:"res",ic:"✦",lb:"Tài nguyên"},
+ {id:"opp",ic:"◎",lb:"Cơ hội"},
+ {id:"red",ic:"✓",lb:"Giảm tải"}
+];
+var GROUP_READ={
+ "Làm công (E)":{see:"Tỷ lệ giữ nước · Quỹ an toàn · Tài nguyên 3T",q:"Thu nhập tăng có làm mình mạnh hơn, hay chỉ mệt hơn?",fix:"Tỷ lệ giữ tiền, quỹ dự phòng, kế hoạch năng lượng/thời gian"},
+ "Tự doanh (S)":{see:"Nước vào · Đá rò rỉ · Lợi nhuận thật",q:"Doanh thu tăng thì tiền có ở lại không?",fix:"Tách tiền cá nhân/kinh doanh, lịch quản trị tiền"},
+ "Chủ doanh nghiệp (B)":{see:"Dòng tiền · Công nợ · Chi phí cố định",q:"Công ty lớn hơn, chủ có tự do hơn không?",fix:"Bảng dòng tiền, kiểm soát công nợ, điểm hòa vốn"},
+ "Nhà đầu tư (I)":{see:"Dòng tiền từ tài sản · Nợ/Tài sản · Thanh khoản",q:"Tài sản đang nuôi mình, hay mình đang nuôi nó?",fix:"Giới hạn đòn bẩy, giữ tiền mặt an toàn"}
+};
+
+/* ============ STATE ============ */
+var KEY="form3t_v1";
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function todayISO(){return new Date().toISOString().slice(0,10);}
+function curMonth(){return new Date().toISOString().slice(0,7);}
+function defResources(){return RES_NAMES.map(function(n){return {id:uid(),name:n,score:0,blocked:false,d7:"",d30:""};});}
+var D={profile:{name:"",group:"Làm công (E)"},month:curMonth(),flows:[],assets:[],resources:defResources(),opps:[],reducers:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);D=Object.assign(D,p);
+  if(!D.resources||!D.resources.length)D.resources=defResources();}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+load();
+
+var tab="dash";
+var app=document.getElementById("app");
+var modalEl=document.getElementById("modal");
+
+/* ============ HELPERS ============ */
+function esc(s){return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(n){n=+n||0;return Math.round(n).toLocaleString("vi-VN");}
+function fmtPct(x){return (Math.round(x*1000)/10)+"%";}
+function num(v){v=String(v==null?"":v).replace(/[^0-9-]/g,"");return v===""?0:+v;}
+function isWater(f){return f&&f.indexOf("NƯỚC")===0;}
+function isStone(f){return f==="ĐÁ CẦN GIẢM"||f==="ĐÁ NGUY HIỂM";}
+
+/* ============ COMPUTE (giống Excel) ============ */
+function compute(){
+  var m=D.month;
+  var fm=D.flows.filter(function(f){return f.plan==="Thực tế"&&f.date&&f.date.slice(0,7)===m;});
+  function sumFlow(t){return fm.filter(function(f){return f.flow===t;}).reduce(function(s,f){return s+num(f.amount);},0);}
+  var nuocVao=sumFlow("NƯỚC VÀO"), nuocVH=sumFlow("NƯỚC VẬN HÀNH"), nuocOL=sumFlow("NƯỚC Ở LẠI");
+  var da=sumFlow("ĐÁ CẦN GIẢM")+sumFlow("ĐÁ NGUY HIỂM");
+  var dtVH=nuocVao-nuocVH-da, dtTS=nuocVao-nuocVH-nuocOL-da;
+  var tyGiu=nuocVao>0?nuocOL/nuocVao:0, tyDa=nuocVao>0?da/nuocVao:0;
+  var tongTS=D.assets.filter(function(a){return a.loai==="Tài sản";}).reduce(function(s,a){return s+num(a.gia);},0);
+  var tongNo=D.assets.filter(function(a){return a.loai==="Nợ";}).reduce(function(s,a){return s+num(a.gia);},0);
+  var rong=tongTS-tongNo;
+  var dtTaiSan=D.assets.reduce(function(s,a){return s+num(a.dong);},0);
+  var quy=D.assets.filter(function(a){return a.nhom==="Tiền mặt/Quỹ an toàn";}).reduce(function(s,a){return s+num(a.gia);},0);
+  var soThang=(nuocVH+da)>0?quy/(nuocVH+da):0;
+  var tyNo=tongTS>0?tongNo/tongTS:0;
+  var rScores=D.resources.map(function(r){return +r.score;}).filter(function(x){return x>0;});
+  var avgRes=rScores.length?rScores.reduce(function(s,x){return s+x;},0)/rScores.length:0;
+  var s1=dtVH>0?20:(dtVH===0?10:0);
+  var s2=tyGiu>=.2?15:(tyGiu>=.1?10:(tyGiu>0?5:0));
+  var s3=soThang>=6?20:(soThang>=3?15:(soThang>=1?8:0));
+  var s4=tyDa<=.05?15:(tyDa<=.15?10:(tyDa<=.3?5:0));
+  var s5=tyNo<=.3?15:(tyNo<=.6?8:0);
+  var s6=Math.min(15,avgRes*3);
+  var total=Math.round(s1+s2+s3+s4+s5+s6);
+  var rank=total>=80?"Sức chịu tải tốt":total>=60?"Có thể bứt phá có kiểm soát":total>=40?"Cần xây bộ giảm tải trước":"Không nên tăng tải — cần tái cấu trúc trước";
+  var rankColor=total>=80?"var(--safe)":total>=60?"var(--gold)":total>=40?"#D08A3E":"var(--danger)";
+  var hasData=fm.length>0||D.assets.length>0;
+  return {nuocVao:nuocVao,nuocVH:nuocVH,nuocOL:nuocOL,da:da,dtVH:dtVH,dtTS:dtTS,tyGiu:tyGiu,tyDa:tyDa,
+    tongTS:tongTS,tongNo:tongNo,rong:rong,dtTaiSan:dtTaiSan,quy:quy,soThang:soThang,tyNo:tyNo,avgRes:avgRes,
+    s1:s1,s2:s2,s3:s3,s4:s4,s5:s5,s6:s6,total:total,rank:rank,rankColor:rankColor,hasData:hasData,nfm:fm.length};
+}
+function oppScore(o){
+  return num(o.daTien)/1e6 + (+o.daTime||0)*0.5 + (+o.daNL||0) + num(o.daNghia)/1e6 + (+o.daVH||0) + (+o.daTL||0);
+}
+function oppBreak(o){
+  var parts=[["Thời gian",(+o.daTime||0)*0.5],["Năng lượng",(+o.daNL||0)],["Tiền mặt",num(o.daTien)/1e6],
+    ["Nghĩa vụ",num(o.daNghia)/1e6],["Vận hành",(+o.daVH||0)],["Tâm lý",(+o.daTL||0)]];
+  parts.sort(function(a,b){return b[1]-a[1];});
+  return parts[0][1]>0?parts[0][0]:"—";
+}
+
+/* ============ UI BUILDERS ============ */
+function selOpts(arr,val){return arr.map(function(o){return "<option"+(o===val?" selected":"")+">"+esc(o)+"</option>";}).join("");}
+function statusColor(t){return t==="Có nước vào"||t==="Tốt"||t==="Ổn"||t==="Dương"||t==="Có quỹ"||t==="Ít đá"||t==="Không nợ"||t==="Tạo lực"||t==="Còn sức"?"var(--safe)":
+  (t==="Tạm ổn"||t==="Có nhưng ít"||t==="Cần soi"||t==="Trung tính")?"var(--gold)":"var(--danger)";}
+
+function stat(k,v,sub,subColor){
+  return "<div class='stat'><div class='k'>"+k+"</div><div class='v'>"+v+"</div>"+
+    (sub?"<div class='s' style='color:"+(subColor||"var(--faint)")+"'>"+sub+"</div>":"")+"</div>";
+}
+
+/* ============ TAB: DASHBOARD ============ */
+function viewDash(){
+  var r=compute();
+  var h="<div class='wrap'>";
+  h+="<div class='hdr'><div><div class='eyebrow'>Thiết kế thịnh vượng</div>"+
+     "<h1 class='serif' style='font-size:19px;line-height:1.25'>Hệ thống quản lý tài chính cá nhân theo 3T</h1>"+
+     "<div class='muted' style='margin-top:4px'>Giám sát Nước / Đá"+(D.profile.name?" · "+esc(D.profile.name):"")+"</div></div>"+
+     "<div style='display:flex;gap:7px'><button class='btn ghost sm' data-act='guide'>?</button><button class='btn ghost sm' data-act='settings'>⚙</button></div></div>";
+  h+="<div class='card' data-act='guide' style='border-color:var(--goldDeep);cursor:pointer'><div class='row'><div><div style='color:var(--gold);font-weight:700;font-size:14.5px'>Hướng dẫn &amp; khái niệm</div><div class='muted' style='margin-top:2px'>Chưa rõ Nước/Đá, hệ 3T, cách chấm điểm? Bấm vào đây.</div></div><div style='color:var(--gold);font-size:22px'>›</div></div></div>";
+  h+="<label>Tháng báo cáo</label><input type='month' value='"+D.month+"' data-act='month' style='margin-bottom:12px'>";
+  if(!r.hasData){h+="<div class='card' style='border-color:var(--goldDeep)'><div class='muted'>Chưa có dữ liệu cho tháng này. Bắt đầu ở tab <b style='color:var(--gold)'>Dòng tiền</b> và <b style='color:var(--gold)'>Tài sản</b> — điểm sẽ tự cập nhật.</div></div>";}
+
+  // score
+  h+="<div class='card' style='text-align:center'>"+
+     "<div class='eyebrow'>Điểm sức chịu tải hệ 3T</div>"+
+     "<div class='score serif' style='color:"+r.rankColor+"'>"+r.total+"<span style='font-size:20px;color:var(--faint)'>/100</span></div>"+
+     "<div class='serif' style='color:"+r.rankColor+";font-size:16px;font-weight:600;margin-top:4px'>"+r.rank+"</div>";
+  // breakdown bars
+  var comps=[["Dòng tiền sau vận hành",r.s1,20],["Tỷ lệ giữ nước",r.s2,15],["Số tháng chịu được",r.s3,20],
+    ["Đá / Nước vào",r.s4,15],["Tỷ lệ nợ/tài sản",r.s5,15],["Tài nguyên 3T",r.s6,15]];
+  h+="<div style='text-align:left;margin-top:14px'>";
+  comps.forEach(function(c){
+    var pct=c[2]?(c[1]/c[2])*100:0;
+    var col=pct>=80?"var(--safe)":pct>=50?"var(--gold)":"var(--danger)";
+    h+="<div style='margin-bottom:9px'><div class='row'><span style='font-size:12.5px'>"+c[0]+"</span>"+
+       "<span style='font-size:12px;color:var(--faint)'>"+Math.round(c[1])+"/"+c[2]+"</span></div>"+
+       "<div class='bar'><div class='bf' style='width:"+pct+"%;background:"+col+"'></div></div></div>";
+  });
+  h+="</div></div>";
+
+  // Nước/Đá picture
+  h+="<div class='card'><h2 class='serif' style='margin-bottom:10px'>Bức tranh Nước — Đá</h2><div class='grid2'>";
+  h+=stat("Nước vào",fmt(r.nuocVao),"thu nhập/dòng tiền vào");
+  h+=stat("Nước vận hành",fmt(r.nuocVH),r.nuocVH<=r.nuocVao*0.6?"Ổn":"Cần soi chi phí",r.nuocVH<=r.nuocVao*0.6?"var(--safe)":"var(--danger)");
+  h+=stat("Nước ở lại",fmt(r.nuocOL),"thành tài sản/năng lực");
+  h+=stat("Đá cần giảm",fmt(r.da),r.tyDa<=.05?"Ít đá":r.tyDa<=.15?"Cần soi":"Nhiều đá",r.tyDa<=.05?"var(--safe)":r.tyDa<=.15?"var(--gold)":"var(--danger)");
+  h+=stat("DT sau vận hành",fmt(r.dtVH),r.dtVH>0?"Còn sức":"Đang căng",r.dtVH>0?"var(--safe)":"var(--danger)");
+  h+=stat("DT sau tích sản",fmt(r.dtTS),r.dtTS>=0?"Ổn":"Âm sau tích sản",r.dtTS>=0?"var(--safe)":"var(--danger)");
+  h+=stat("Tỷ lệ giữ nước",fmtPct(r.tyGiu),r.tyGiu>=.2?"Tốt":r.tyGiu>=.1?"Tạm ổn":"Thấp",r.tyGiu>=.2?"var(--safe)":r.tyGiu>=.1?"var(--gold)":"var(--danger)");
+  h+=stat("Đá / Nước vào",fmtPct(r.tyDa),"càng thấp càng tốt");
+  h+="</div></div>";
+
+  // Assets
+  h+="<div class='card'><h2 class='serif' style='margin-bottom:10px'>Tài sản — Nợ — Sức chịu tải</h2><div class='grid2'>";
+  h+=stat("Tổng tài sản",fmt(r.tongTS));
+  h+=stat("Tổng nợ",fmt(r.tongNo));
+  h+=stat("Tài sản ròng",fmt(r.rong),r.rong>0?"Dương":"Âm",r.rong>0?"var(--safe)":"var(--danger)");
+  h+=stat("DT từ tài sản/tháng",fmt(r.dtTaiSan),r.dtTaiSan>0?"Tạo lực":r.dtTaiSan<0?"Hút tiền":"Trung tính",r.dtTaiSan>0?"var(--safe)":r.dtTaiSan<0?"var(--danger)":"var(--faint)");
+  h+=stat("Quỹ an toàn",fmt(r.quy),r.quy>0?"Có quỹ":"Chưa có quỹ",r.quy>0?"var(--safe)":"var(--danger)");
+  h+=stat("Số tháng chịu được",(Math.round(r.soThang*10)/10),r.soThang>=6?"Tốt":r.soThang>=3?"Tạm ổn":"Dưới 3 tháng",r.soThang>=6?"var(--safe)":r.soThang>=3?"var(--gold)":"var(--danger)");
+  h+=stat("Tỷ lệ nợ/tài sản",fmtPct(r.tyNo),r.tyNo<=.3?"Tốt":r.tyNo<=.6?"Cần kiểm soát":"Cao",r.tyNo<=.3?"var(--safe)":r.tyNo<=.6?"var(--gold)":"var(--danger)");
+  h+="</div></div>";
+
+  // Cơ hội
+  if(D.opps.length){
+    var top=D.opps.slice().sort(function(a,b){return oppScore(b)-oppScore(a);})[0];
+    h+="<div class='card'><h2 class='serif' style='margin-bottom:8px'>Cơ hội — Nước hay Đá?</h2>"+
+       "<div class='muted'>Cơ hội nhiều đá nhất: <b style='color:var(--cream)'>"+esc(top.name||"—")+"</b></div>"+
+       "<div class='row' style='margin-top:8px'><span class='muted'>Điểm đá tổng</span><span class='amt' style='color:"+(oppScore(top)>15?"var(--danger)":oppScore(top)>8?"var(--gold)":"var(--safe)")+"'>"+(Math.round(oppScore(top)*10)/10)+"</span></div>"+
+       "<div class='row'><span class='muted'>Điểm vỡ đầu tiên</span><span style='color:var(--cream);font-size:13px'>"+oppBreak(top)+"</span></div></div>";
+  }
+
+  // Group reading
+  var gr=GROUP_READ[D.profile.group];
+  if(gr){
+    h+="<div class='card'><div class='eyebrow' style='margin-bottom:6px'>Đọc nhanh cho nhóm "+esc(D.profile.group)+"</div>"+
+       "<div class='muted' style='margin-bottom:6px'>Nhìn trước: <b style='color:var(--cream)'>"+gr.see+"</b></div>"+
+       "<div class='muted' style='margin-bottom:6px'>Tự soi: <i>"+gr.q+"</i></div>"+
+       "<div class='muted'>Ưu tiên: <b style='color:var(--gold)'>"+gr.fix+"</b></div></div>";
+  }
+  h+="<div class='card'><div class='eyebrow' style='margin-bottom:10px'>Liên hệ &amp; học tập cùng nhau</div>"+
+     "<a class='cbtn' style='background:#0068FF' href='https://zalo.me/0979195558' target='_blank' rel='noopener'>Kết nối Zalo cá nhân</a>"+
+     "<a class='cbtn' style='background:#1877F2' href='https://www.facebook.com/phanthuydung.rus/' target='_blank' rel='noopener'>Kết nối Facebook</a>"+
+     "<a class='cbtn' style='background:var(--gold);color:#221a0c' href='https://zalo.me/g/gz5nxhigkmvsunlnh5ic' target='_blank' rel='noopener'>Nhóm Zalo · Thiết kế thịnh vượng thời kì AI</a>"+
+     "<div style='text-align:center;margin-top:12px;font-size:11.5px;color:var(--faint)'>by <b style='color:var(--gold)'>Phan Thùy Dung</b></div></div>";
+  h+="</div>";
+  return h;
+}
+function viewFlow(){
+  var fm=D.flows.filter(function(f){return f.date&&f.date.slice(0,7)===D.month;});
+  var h="<div class='wrap'><div class='hdr'><div><div class='eyebrow'>Dòng tiền · "+D.month+"</div><h1 class='serif'>Nước & Đá</h1></div></div>";
+  if(!fm.length){h+="<div class='empty'>Chưa có khoản nào trong tháng này.<br>Bấm nút <b>+</b> để thêm thu/chi.</div>";}
+  fm.slice().reverse().forEach(function(f){
+    var w=isWater(f.flow), s=isStone(f.flow);
+    h+="<div class='item'><div class='top'><div>"+
+       "<span class='chip "+(w?"water":s?"stone":"")+"'>"+esc(f.flow)+"</span> "+
+       "<span class='chip'>"+esc((f.ktd||"").replace(/ \(.\)$/,""))+"</span>"+
+       "<div style='margin-top:7px;color:var(--cream);font-size:14.5px'>"+esc(f.item||"(chưa đặt tên)")+"</div>"+
+       (f.note?"<div class='muted' style='margin-top:2px'>"+esc(f.note)+"</div>":"")+
+       "</div><button class='del' data-act='delflow' data-id='"+f.id+"'>✕</button></div>"+
+       "<div class='row' style='margin-top:8px'><span class='muted'>"+esc(f.plan)+" · "+esc(f.date)+"</span>"+
+       "<span class='amt' style='color:"+(w?"#9FC3DF":s?"#E0A07F":"var(--cream)")+"'>"+fmt(f.amount)+"</span></div></div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ============ TAB: ASSET ============ */
+function viewAsset(){
+  var h="<div class='wrap'><div class='hdr'><div><div class='eyebrow'>Tài sản · Nợ</div><h1 class='serif'>Tạo lực hay tạo đá?</h1></div></div>";
+  if(!D.assets.length){h+="<div class='empty'>Chưa có tài sản/nợ nào.<br>Bấm <b>+</b> để liệt kê.</div>";}
+  D.assets.slice().reverse().forEach(function(a){
+    var isNo=a.loai==="Nợ"; var dong=num(a.dong);
+    h+="<div class='item'><div class='top'><div>"+
+       "<span class='chip' style='"+(isNo?"color:#E0A07F;border-color:#6A4636":"color:#9FC3DF;border-color:#3C5468")+"'>"+esc(a.loai)+"</span> "+
+       "<span class='chip'>"+esc(a.nhom||"")+"</span>"+
+       "<div style='margin-top:7px;color:var(--cream);font-size:14.5px'>"+esc(a.ten||"(chưa đặt tên)")+"</div>"+
+       "</div><button class='del' data-act='delasset' data-id='"+a.id+"'>✕</button></div>"+
+       "<div class='row' style='margin-top:8px'><span class='muted'>Giá trị</span><span class='amt'>"+fmt(a.gia)+"</span></div>"+
+       "<div class='row'><span class='muted'>Dòng tiền/tháng</span><span style='font-size:14px;color:"+(dong>0?"var(--safe)":dong<0?"var(--danger)":"var(--faint)")+"'>"+(dong>0?"+":"")+fmt(dong)+"</span></div></div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ============ TAB: RESOURCES ============ */
+function viewRes(){
+  var h="<div class='wrap'><div class='hdr'><div><div class='eyebrow'>Tài nguyên 3T</div><h1 class='serif'>Nước đầu vào</h1></div></div>"+
+        "<div class='muted' style='margin-bottom:12px'>Chấm 1–5 cho mỗi tài nguyên. Cái nào đang bị đá chặn dòng?</div>";
+  D.resources.forEach(function(r){
+    h+="<div class='card'><div class='row'><h2 style='font-size:15px'>"+esc(r.name)+"</h2>"+
+       "<span class='muted'>"+(r.score?r.score+"/5":"chưa chấm")+"</span></div>";
+    h+="<div class='slider' style='margin-top:10px'>";
+    for(var i=1;i<=5;i++){h+="<div class='sb"+(r.score==i?" on":"")+"' data-act='resscore' data-id='"+r.id+"' data-v='"+i+"'>"+i+"</div>";}
+    h+="</div>";
+    h+="<div style='margin-top:10px' class='row'><span class='muted'>Đang bị đá chặn?</span>"+
+       "<span class='toggle'><span class='tg"+(r.blocked?" on":"")+"' data-act='resblock' data-id='"+r.id+"' data-v='1'>Có</span>"+
+       "<span class='tg"+(!r.blocked?" on":"")+"' data-act='resblock' data-id='"+r.id+"' data-v='0'>Không</span></span></div>";
+    h+="<label>Việc làm 7 ngày</label><input data-act='resfield' data-id='"+r.id+"' data-f='d7' value='"+esc(r.d7)+"' placeholder='Một việc nhỏ tuần này'>";
+    h+="<label>Việc làm 30 ngày</label><input data-act='resfield' data-id='"+r.id+"' data-f='d30' value='"+esc(r.d30)+"' placeholder='Mục tiêu tháng'>";
+    h+="</div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ============ TAB: OPPORTUNITIES ============ */
+function viewOpp(){
+  var h="<div class='wrap'><div class='hdr'><div><div class='eyebrow'>Stress Test Cơ hội</div><h1 class='serif'>Nước hay Đá?</h1></div></div>";
+  if(!D.opps.length){h+="<div class='empty'>Chưa có cơ hội nào.<br>Bấm <b>+</b> để soi một cơ hội bạn đang theo đuổi.</div>";}
+  D.opps.slice().reverse().forEach(function(o){
+    var sc=oppScore(o), col=sc>15?"var(--danger)":sc>8?"var(--gold)":"var(--safe)";
+    var vd=sc>15?"Quá tải — cân nhắc bỏ/hoãn":sc>8?"Cần bộ giảm tải trước":"Trong tầm kiểm soát";
+    h+="<div class='item'><div class='top'><div>"+
+       "<span class='chip'>"+esc((o.group||"").replace(/ \(.\)$/,""))+"</span>"+
+       "<div style='margin-top:7px;color:var(--cream);font-size:15px'>"+esc(o.name||"(chưa đặt tên)")+"</div></div>"+
+       "<button class='del' data-act='delopp' data-id='"+o.id+"'>✕</button></div>"+
+       "<div class='row' style='margin-top:9px'><span class='muted'>Nước kỳ vọng/tháng</span><span style='color:#9FC3DF;font-size:14px'>"+fmt(o.nuoc)+"</span></div>"+
+       "<div class='row'><span class='muted'>Điểm đá tổng</span><span class='amt' style='color:"+col+"'>"+(Math.round(sc*10)/10)+"</span></div>"+
+       "<div class='row'><span class='muted'>Điểm vỡ đầu tiên</span><span style='font-size:13px;color:var(--cream)'>"+oppBreak(o)+"</span></div>"+
+       "<div class='verdict' style='color:"+col+";margin-top:8px'>"+vd+"</div></div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ============ TAB: REDUCERS ============ */
+function viewRed(){
+  var h="<div class='wrap'><div class='hdr'><div><div class='eyebrow'>Bộ giảm tải</div><h1 class='serif'>Giảm Đá · Tăng Nước</h1></div></div>"+
+        "<div class='muted' style='margin-bottom:12px'>Chọn 1–2 việc quan trọng. Ít nhưng làm thật, cam kết 7–30 ngày.</div>";
+  if(!D.reducers.length){h+="<div class='empty'>Chưa có việc nào.<br>Bấm <b>+</b> để thêm một bộ giảm tải.</div>";}
+  D.reducers.slice().reverse().forEach(function(b){
+    var stCol=b.status==="Hoàn thành"?"var(--safe)":b.status==="Đang làm"?"var(--gold)":"var(--faint)";
+    h+="<div class='item'><div class='top'><div>"+
+       "<span class='chip' style='border-color:"+(b.prio==="Cao"?"var(--danger)":"var(--line)")+";color:"+(b.prio==="Cao"?"#E0A07F":"var(--body)")+"'>Ưu tiên "+esc(b.prio||"")+"</span> "+
+       "<span class='chip' style='color:"+stCol+"'>"+esc(b.status||"")+"</span>"+
+       "<div style='margin-top:7px;color:var(--cream);font-size:14.5px'>"+esc(b.viec||"(chưa đặt tên)")+"</div>"+
+       (b.vande?"<div class='muted' style='margin-top:2px'>Giải quyết: "+esc(b.vande)+"</div>":"")+
+       "</div><button class='del' data-act='delred' data-id='"+b.id+"'>✕</button></div>"+
+       "<div class='row' style='margin-top:8px'><span class='muted'>"+esc((b.group||"").replace(/ \(.\)$/,""))+"</span>"+
+       "<span class='muted'>"+(b.start?esc(b.start):"")+(b.deadline?" → "+esc(b.deadline):"")+"</span></div>";
+    if(b.status!=="Hoàn thành"){h+="<button class='btn sm ghost' style='margin-top:10px;width:100%' data-act='reddone' data-id='"+b.id+"'>Đánh dấu hoàn thành ✓</button>";}
+    h+="</div>";
+  });
+  h+="</div>";
+  return h;
+}
+
+/* ============ MODALS (add forms) ============ */
+function field(label,inner){return "<label>"+label+"</label>"+inner;}
+function inp(id,ph,type,val){return "<input id='"+id+"' type='"+(type||"text")+"' placeholder='"+(ph||"")+"' value='"+(val==null?"":esc(val))+"'>";}
+function sel(id,arr,val){return "<select id='"+id+"'>"+selOpts(arr,val)+"</select>";}
+
+function openModal(html){
+  modalEl.innerHTML="<div class='modal' data-act='closebg'><div class='sheet' id='sheet'>"+html+"</div></div>";
+}
+function closeModal(){modalEl.innerHTML="";}
+
+function modalFlow(){
+  openModal("<h2 class='serif'>Thêm dòng tiền</h2><div class='muted'>Nước vào / vận hành / ở lại, hay Đá cần giảm?</div>"+
+    field("Ngày",inp("f_date","","date",todayISO()))+
+    field("Dòng chảy",sel("f_flow",FLOW,"NƯỚC VÀO"))+
+    field("Khoản mục",inp("f_item","VD: Lương, chi phí nhà, mua sắm cảm xúc..."))+
+    field("Số tiền (đồng)",inp("f_amount","0","tel"))+
+    field("Nhóm Kim Tứ Đồ",sel("f_ktd",KTD,D.profile.group))+
+    field("Lớp 3T",sel("f_l3t",L3T,"Tài chính"))+
+    field("Kế hoạch / Thực tế",sel("f_plan",PLAN,"Thực tế"))+
+    field("Ghi chú",inp("f_note",""))+
+    "<div style='display:flex;gap:9px;margin-top:16px'><button class='btn ghost' data-act='closebg'>Huỷ</button><button class='btn' data-act='saveflow'>Lưu</button></div>");
+}
+function modalAsset(){
+  openModal("<h2 class='serif'>Thêm tài sản / nợ</h2>"+
+    field("Loại",sel("a_loai",["Tài sản","Nợ"],"Tài sản"))+
+    "<div id='a_nhom_wrap'>"+field("Nhóm",sel("a_nhom",A_NHOM_TS,A_NHOM_TS[0]))+"</div>"+
+    field("Tên khoản mục",inp("a_ten","VD: Tiền mặt, căn hộ cho thuê, vay ngân hàng..."))+
+    field("Giá trị hiện tại (đồng)",inp("a_gia","0","tel"))+
+    field("Dòng tiền/tháng (+/-)",inp("a_dong","VD: 500000 hoặc -3000000","tel"))+
+    field("Thanh khoản",sel("a_tk",THANHKHOAN,"Trung bình"))+
+    "<div style='display:flex;gap:9px;margin-top:16px'><button class='btn ghost' data-act='closebg'>Huỷ</button><button class='btn' data-act='saveasset'>Lưu</button></div>");
+  var ls=document.getElementById("a_loai");
+  ls.addEventListener("change",function(){
+    var arr=ls.value==="Nợ"?A_NHOM_NO:A_NHOM_TS;
+    document.getElementById("a_nhom_wrap").innerHTML=field("Nhóm",sel("a_nhom",arr,arr[0]));
+  });
+}
+function modalOpp(){
+  openModal("<h2 class='serif'>Stress test cơ hội</h2><div class='muted'>Cơ hội đang theo đuổi tạo thêm đá gì?</div>"+
+    field("Tên cơ hội",inp("o_name","VD: Nhận thêm job ngoài, mở gói dịch vụ mới..."))+
+    field("Nhóm",sel("o_group",KTD,D.profile.group))+
+    field("Nước kỳ vọng/tháng (đồng)",inp("o_nuoc","0","tel"))+
+    field("Đá tiền mặt phải bỏ ra (đồng)",inp("o_daTien","0","tel"))+
+    field("Đá thời gian (giờ/tuần)",inp("o_daTime","0","tel"))+
+    field("Đá năng lượng (1–5)",inp("o_daNL","0","tel"))+
+    field("Đá nghĩa vụ cố định thêm (đồng)",inp("o_daNghia","0","tel"))+
+    field("Đá vận hành (1–5)",inp("o_daVH","0","tel"))+
+    field("Đá tâm lý (1–5)",inp("o_daTL","0","tel"))+
+    "<div style='display:flex;gap:9px;margin-top:16px'><button class='btn ghost' data-act='closebg'>Huỷ</button><button class='btn' data-act='saveopp'>Lưu</button></div>");
+}
+function modalRed(){
+  openModal("<h2 class='serif'>Thêm bộ giảm tải</h2>"+
+    field("Việc làm cụ thể",inp("r_viec","VD: Trích 20% thu nhập vào quỹ an toàn"))+
+    field("Vấn đề đang giải quyết",inp("r_vande","VD: Chưa chịu nổi 3 tháng nếu mất thu nhập"))+
+    field("Nhóm áp dụng",sel("r_group",KTD,D.profile.group))+
+    field("Mức ưu tiên",sel("r_prio",PRIO,"Cao"))+
+    field("Ngày bắt đầu",inp("r_start","","date",todayISO()))+
+    field("Deadline",inp("r_deadline","","date",""))+
+    field("Trạng thái",sel("r_status",STATUS,"Chưa làm"))+
+    "<div style='display:flex;gap:9px;margin-top:16px'><button class='btn ghost' data-act='closebg'>Huỷ</button><button class='btn' data-act='savered'>Lưu</button></div>");
+}
+function modalSettings(){
+  openModal("<h2 class='serif'>Thiết lập</h2>"+
+    field("Tên bạn (hiện trên Tổng quan)",inp("s_name","",null,D.profile.name))+
+    field("Nhóm Kim Tứ Đồ của bạn",sel("s_group",KTD,D.profile.group))+
+    "<hr><button class='btn ghost' data-act='export' style='margin-bottom:9px'>⬇ Xuất dữ liệu (.json)</button>"+
+    "<button class='btn danger' data-act='reset'>Xoá toàn bộ dữ liệu</button>"+
+    "<div style='display:flex;gap:9px;margin-top:16px'><button class='btn ghost' data-act='closebg'>Đóng</button><button class='btn' data-act='savesettings'>Lưu</button></div>"+
+    "<div style='text-align:center;margin-top:14px;font-size:11.5px;color:var(--faint)'>Thiết kế thịnh vượng · by <b style='color:var(--gold)'>Phan Thùy Dung</b></div>");
+}
+
+function modalGuide(){
+  var def=function(t,d){return "<div style='margin-bottom:8px'><span style='color:var(--cream);font-weight:700'>"+t+"</span> <span class='muted'>— "+d+"</span></div>";};
+  var sec=function(t){return "<div class='eyebrow' style='margin:18px 0 9px'>"+t+"</div>";};
+  var h="<h2 class='serif'>Hướng dẫn &amp; khái niệm</h2><div class='muted' style='margin-bottom:2px'>Đọc nhanh 2 phút để hiểu mọi thuật ngữ trong app.</div>";
+  h+=sec("App này giúp gì");
+  h+="<div class='muted'>Soi rõ bức tranh tài chính cá nhân theo hệ 3T, phân biệt Nước và Đá, biết bạn đang xây nền hay đang quá tải — và nên giảm tải gì trước.</div>";
+  h+=sec("2 khái niệm cốt lõi");
+  h+=def("NƯỚC","mọi thứ thuộc hệ 3T làm bạn mạnh lên: tiền, dòng tiền, khách hàng, kỹ năng, uy tín, dữ liệu, tài sản sinh lời.");
+  h+=def("ĐÁ","tải xấu cần giảm/bỏ: chi phí rò rỉ, nợ xấu, dòng tiền âm, vận hành rối, cơ hội quá tải.");
+  h+=def("Hệ 3T","Tài nguyên · Tài chính · Tài sản. Là Nước nếu dùng đúng; dùng sai thì bị Đá chặn dòng.");
+  h+=def("Sức chịu tải","khả năng hệ 3T chịu thêm cơ hội/rủi ro mà không vỡ dòng tiền, sức khỏe, tài sản.");
+  h+=sec("5 loại dòng chảy (tab Dòng tiền)");
+  h+=def("Nước vào","thu nhập / tiền / cơ hội đi vào.");
+  h+=def("Nước vận hành","chi phí cần thiết để sống &amp; vận hành.");
+  h+=def("Nước ở lại","tiền chuyển thành tài sản hoặc năng lực (học, đầu tư, tích sản).");
+  h+=def("Đá cần giảm","chi phí rò rỉ, tải xấu nên cắt.");
+  h+=def("Đá nguy hiểm","dòng tiền âm / nợ xấu — cần soi ngay.");
+  h+=sec("Chỉ số Tổng quan đọc thế nào");
+  h+=def("DT sau vận hành","Nước vào − Nước vận hành − Đá. Dương = còn sức.");
+  h+=def("Tỷ lệ giữ nước","Nước ở lại ÷ Nước vào. ≥ 20% là tốt.");
+  h+=def("Số tháng chịu được","Quỹ an toàn ÷ (Nước vận hành + Đá). 3–6 tháng trở lên là an toàn.");
+  h+=def("Đá / Nước vào","càng thấp càng tốt (≤ 5% là ít đá).");
+  h+=def("Tỷ lệ nợ/tài sản","≤ 30% tốt; trên 60% cần kiểm soát.");
+  h+=def("Điểm /100","tổng 6 thành phần trên. ≥80 tốt · 60–79 bứt phá có kiểm soát · 40–59 cần giảm tải · &lt;40 nên tái cấu trúc trước.");
+  h+=sec("4 nhóm Kim Tứ Đồ — điểm vỡ thường gặp");
+  h+=def("Làm công (E)","vỡ ở Thời gian &amp; Năng lượng — kiệt sức trước khi ra tiền.");
+  h+=def("Tự doanh (S)","vỡ ở Vận hành &amp; Lợi nhuận — hệ thống rối, tiền lẫn lộn.");
+  h+=def("Chủ DN (B)","vỡ ở Dòng tiền &amp; Nhân sự — chi phí cố định &amp; công nợ bóp nghẹt.");
+  h+=def("Nhà đầu tư (I)","vỡ ở Thanh khoản &amp; Lãi vay — áp lực đòn bẩy khi dòng tiền âm.");
+  h+=sec("Stress test cơ hội tính thế nào");
+  h+="<div class='muted'>Điểm đá tổng = đá tiền mặt(÷1tr) + giờ/tuần × 0.5 + năng lượng(1–5) + nghĩa vụ thêm(÷1tr) + vận hành(1–5) + tâm lý(1–5). Càng cao càng dễ quá tải. <b style='color:var(--cream)'>Điểm vỡ đầu tiên</b> = loại đá lớn nhất.</div>";
+  h+=sec("Dùng app theo 6 bước");
+  h+="<div class='muted' style='line-height:1.95'>1. Nhập số thật ở <b style='color:var(--cream)'>Dòng tiền</b><br>2. Liệt kê <b style='color:var(--cream)'>Tài sản &amp; Nợ</b><br>3. Chấm 1–5 ở <b style='color:var(--cream)'>Tài nguyên</b><br>4. Soi <b style='color:var(--cream)'>Cơ hội</b> đang theo đuổi<br>5. Chọn 1–2 <b style='color:var(--cream)'>Bộ giảm tải</b><br>6. Xem điểm ở <b style='color:var(--cream)'>Tổng quan</b></div>";
+  h+=sec("3 nguyên tắc");
+  h+="<div class='muted' style='line-height:1.85'>◆ Điền số thật của chính bạn (xoá ví dụ).<br>◆ Thành thật với con số — sợ nhìn số thật là dấu hiệu bị tiền quản trị ngược.<br>◆ Chọn ít nhưng làm thật.</div>";
+  h+="<button class='btn' data-act='closebg' style='margin-top:18px'>Đã hiểu — bắt đầu</button>";
+  openModal(h);
+}
+
+/* ============ RENDER ============ */
+function render(){
+  var v= tab==="dash"?viewDash():tab==="flow"?viewFlow():tab==="asset"?viewAsset():
+         tab==="res"?viewRes():tab==="opp"?viewOpp():viewRed();
+  app.innerHTML=v;
+  document.getElementById("addbtn").style.display=(tab==="dash"||tab==="res")?"none":"flex";
+  var tb=document.getElementById("tabbar");
+  tb.innerHTML=TABS.map(function(t){return "<div class='tab"+(t.id===tab?" on":"")+"' data-act='tab' data-id='"+t.id+"'>"+
+    "<div class='ic'>"+t.ic+"</div><div class='lb'>"+t.lb+"</div></div>";}).join("");
+  window.scrollTo(0,0);
+}
+
+/* ============ EVENTS ============ */
+function val(id){var e=document.getElementById(id);return e?e.value:"";}
+
+document.body.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]"); if(!el) return;
+  var a=el.getAttribute("data-act"), id=el.getAttribute("data-id");
+  if(a==="tab"){tab=id;render();}
+  else if(a==="closebg"){ if(e.target===el||el.classList.contains("btn")) closeModal(); }
+  else if(a==="settings"){modalSettings();}
+  else if(a==="guide"){modalGuide();}
+  else if(a==="resscore"){var r=D.resources.find(function(x){return x.id===id;});r.score=+el.getAttribute("data-v");save();render();}
+  else if(a==="resblock"){var r2=D.resources.find(function(x){return x.id===id;});r2.blocked=el.getAttribute("data-v")==="1";save();render();}
+  else if(a==="delflow"){D.flows=D.flows.filter(function(x){return x.id!==id;});save();render();}
+  else if(a==="delasset"){D.assets=D.assets.filter(function(x){return x.id!==id;});save();render();}
+  else if(a==="delopp"){D.opps=D.opps.filter(function(x){return x.id!==id;});save();render();}
+  else if(a==="delred"){D.reducers=D.reducers.filter(function(x){return x.id!==id;});save();render();}
+  else if(a==="reddone"){var b=D.reducers.find(function(x){return x.id===id;});b.status="Hoàn thành";save();render();}
+  // add modals
+  else if(a==="add"){ if(tab==="flow")modalFlow();else if(tab==="asset")modalAsset();else if(tab==="opp")modalOpp();else if(tab==="red")modalRed(); }
+  // save modals
+  else if(a==="saveflow"){D.flows.push({id:uid(),date:val("f_date"),flow:val("f_flow"),item:val("f_item"),
+     amount:num(val("f_amount")),ktd:val("f_ktd"),l3t:val("f_l3t"),plan:val("f_plan"),note:val("f_note")});save();closeModal();render();}
+  else if(a==="saveasset"){D.assets.push({id:uid(),loai:val("a_loai"),nhom:val("a_nhom"),ten:val("a_ten"),
+     gia:num(val("a_gia")),dong:num(val("a_dong")),tk:val("a_tk")});save();closeModal();render();}
+  else if(a==="saveopp"){D.opps.push({id:uid(),name:val("o_name"),group:val("o_group"),nuoc:num(val("o_nuoc")),
+     daTien:num(val("o_daTien")),daTime:num(val("o_daTime")),daNL:num(val("o_daNL")),daNghia:num(val("o_daNghia")),
+     daVH:num(val("o_daVH")),daTL:num(val("o_daTL"))});save();closeModal();render();}
+  else if(a==="savered"){D.reducers.push({id:uid(),viec:val("r_viec"),vande:val("r_vande"),group:val("r_group"),
+     prio:val("r_prio"),start:val("r_start"),deadline:val("r_deadline"),status:val("r_status")});save();closeModal();render();}
+  else if(a==="savesettings"){D.profile.name=val("s_name");D.profile.group=val("s_group");save();closeModal();render();}
+  else if(a==="export"){
+     var blob=new Blob([JSON.stringify(D,null,2)],{type:"application/json"});
+     var u=URL.createObjectURL(blob);var x=document.createElement("a");x.href=u;
+     x.download="he3t_"+D.month+".json";x.click();URL.revokeObjectURL(u);}
+  else if(a==="reset"){ if(confirm("Xoá toàn bộ dữ liệu trên máy này? Không thể hoàn tác.")){
+     localStorage.removeItem(KEY);D={profile:{name:"",group:"Làm công (E)"},month:curMonth(),flows:[],assets:[],resources:defResources(),opps:[],reducers:[]};closeModal();tab="dash";render();}}
+});
+
+document.body.addEventListener("change",function(e){
+  var el=e.target.closest("[data-act]"); if(!el) return;
+  var a=el.getAttribute("data-act"), id=el.getAttribute("data-id");
+  if(a==="month"){D.month=el.value;save();render();}
+  else if(a==="resfield"){var r=D.resources.find(function(x){return x.id===id;});r[el.getAttribute("data-f")]=el.value;save();}
+});
+document.getElementById("addbtn").addEventListener("click",function(){
+  if(tab==="flow")modalFlow();else if(tab==="asset")modalAsset();else if(tab==="opp")modalOpp();else if(tab==="red")modalRed();
+});
+
+render();
+</script>
+</body>
+</html>
